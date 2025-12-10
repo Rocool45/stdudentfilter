@@ -1,0 +1,29 @@
+
+<input type="text" (keyup)="onsearch($event)"  class="form-control text-center mb-2"  placeholder="Search By Name" name="" id="">
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Sr No.</th>
+      <th>Full Name</th>
+      <th>Eamil</th>
+      <th>Contact</th>
+      <th>Edit</th>
+      <th>Remove</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let std of StudentArr | filter :Searchval ;let i = index">
+      <th>{{i+1}}</th>
+      <td>{{std.fname}} {{std.lname}}</td>
+      <td>{{std.email}}</td>
+      <td>{{std.contact}}</td>
+       <td><button (click)="OnEditStd(std)" mat-mini-fab color="primary">
+          <mat-icon>edit</mat-icon>
+        </button></td>
+        <td><button (click)="OnRemove(std.stdId)" mat-mini-fab color="warn">
+          <mat-icon>delete</mat-icon>
+        </button></td>
+    </tr>
+  </tbody>
+</table>
